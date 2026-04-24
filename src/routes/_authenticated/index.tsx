@@ -9,6 +9,7 @@ import {
 	TrendingDown,
 	UserPlus,
 } from "lucide-react";
+import { useEffect } from "react";
 import { LanguageSwitch } from "@/components/language-switch";
 import { Header } from "@/components/layout/header";
 import { ThemeSwitch } from "@/components/theme-switch";
@@ -37,11 +38,22 @@ import {
 	TableHeader,
 	TableRow,
 } from "@/components/ui/table";
+import { db } from "@/db";
+import { lists, todos } from "@/db/schema";
 
 export const Route = createFileRoute("/_authenticated/")({ component: App });
 
 function App() {
 	const { t: translate } = useLingui();
+	useEffect(() => {
+		async function loadDashboardData() {
+			const todosData = await db.select().from(todos);
+			const listsData = await db.select().from(lists);
+			console.log("Dashboard data loaded successfully", { todos: todosData, lists: listsData });
+		}
+
+		loadDashboardData().catch((error) => console.error("Failed to load dashboard data:", error));
+	}, []);
 
 	const cards = [
 		{

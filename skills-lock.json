@@ -1,6 +1,11 @@
 {
   "version": 1,
   "skills": {
+    "powersync": {
+      "source": "powersync-ja/agent-skills",
+      "sourceType": "github",
+      "computedHash": "2268c13fb185ede6c1843128b301c0c6f1e64681f27b3b777d2c99b106301569"
+    },
     "shadcn": {
       "source": "shadcn/ui",
       "sourceType": "github",

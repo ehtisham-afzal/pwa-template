@@ -1,16 +1,24 @@
-import { int, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { DrizzleAppSchema } from "@powersync/drizzle-driver";
+import { integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
-export const usersTable = sqliteTable("users_table", {
-	id: int().primaryKey({ autoIncrement: true }),
-	name: text().notNull(),
-	age: int().notNull(),
-	email: text().notNull().unique(),
+export const todos = sqliteTable("todos", {
+	id: text("id").primaryKey().notNull(),
+	created_at: text("created_at"),
+	updated_at: text("updated_at"),
+	name: text("name"),
+	is_completed: integer("is_completed").notNull().default(0),
 });
 
-export const todosTable = sqliteTable("todos_table", {
-	id: int().primaryKey({ autoIncrement: true }),
-	title: text().notNull(),
-	description: text(),
-	completed: int().notNull().default(0),
-	createdAt: real().notNull().default(Date.now()),
+export const lists = sqliteTable("lists", {
+	id: text("id").primaryKey().notNull(),
+	created_at: text("created_at"),
+	updated_at: text("updated_at"),
+	archived: integer("archived").notNull().default(0),
 });
+
+export const drizzleSchema = {
+	todos,
+	lists,
+};
+
+export const AppSchema = new DrizzleAppSchema(drizzleSchema);

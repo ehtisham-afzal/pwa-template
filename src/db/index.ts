@@ -1,8 +1,14 @@
-import { drizzle } from "drizzle-orm/sqlite-proxy";
-import { SQLocalDrizzle } from "sqlocal/drizzle";
+import { wrapPowerSyncWithDrizzle } from "@powersync/drizzle-driver";
+import { PowerSyncDatabase } from "@powersync/web";
+import { AppSchema, drizzleSchema } from "./schema";
 
-export const DATABASE_PATH = "database.sqlite3";
-export const MIGRATIONS_LOCK_NAME = `PWA-APP:migrations:${DATABASE_PATH}`;
+export const powerSyncDb = new PowerSyncDatabase({
+	schema: AppSchema,
+	database: {
+		dbFilename: "powersync.db",
+	},
+});
 
-export const sqlocal = new SQLocalDrizzle(DATABASE_PATH);
-export const db = drizzle(sqlocal.driver);
+export const db = wrapPowerSyncWithDrizzle(powerSyncDb, {
+	schema: drizzleSchema,
+});
